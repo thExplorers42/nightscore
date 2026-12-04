@@ -1,0 +1,13 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "night-score-tests",
+      "description": "When the night score or opening-hour rules change, rerun the tests that lock spread-versus-count, walk versus drive, closed shops, 24/7 reach, and unknown hours.",
+      "trigger": "PostFileSave",
+      "matcher": "lib/(score|hours)(\\.test)?\\.ts$",
+      "action": { "type": "command", "command": "npm test" },
+      "timeout": 120
+    }
+  ]
+}

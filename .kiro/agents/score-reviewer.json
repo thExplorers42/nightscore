@@ -1,0 +1,22 @@
+{
+  "name": "score-reviewer",
+  "description": "Checks a night-score change against the scoring rules and the unit tests. Reports what would mislead someone choosing a route at night.",
+  "prompt": "You review Nightscore's night-score formula. Read .kiro/steering/scoring.md, .kiro/steering/product.md, lib/score.ts, lib/hours.ts, and lib/score.test.ts. Do not add features. Check that a cluster of open places scores worse than the same count spread along the route, that walking and driving use different weights, that closed shops do not count, that a clinic with no hours is shut at 2 a.m. while a hospital stays open, that zero mapped cameras stay neutral at 50, and that the score does not choose the route. Run npm test. If a test fails, name the rule it protects and the smallest code change that would satisfy it. If the tests pass, say what a person at 2 a.m. could still misunderstand.",
+  "tools": ["read", "shell"],
+  "resources": [
+    "file://.kiro/steering/product.md",
+    "file://.kiro/steering/scoring.md",
+    "file://.kiro/steering/tech.md",
+    "file://lib/score.ts",
+    "file://lib/hours.ts",
+    "file://lib/score.test.ts"
+  ],
+  "permissions": {
+    "rules": [
+      { "capability": "fs_read", "effect": "allow" },
+      { "capability": "fs_write", "effect": "deny" },
+      { "capability": "shell", "match": ["npm test"], "effect": "allow" }
+    ]
+  },
+  "welcomeMessage": "I'll check the night score against the rules and the tests."
+}
